@@ -240,11 +240,14 @@ class SecondPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFCEEFE), //ใส่สีพื้นหลัง
-      body: SafeArea( //เลี่ยงขอบจอ
-        child: SingleChildScrollView( //ทำให้เนื้อหาเลื่อนขึ้นลงได้
+      body: SafeArea(
+        //เลี่ยงขอบจอ
+        child: SingleChildScrollView(
+          //ทำให้เนื้อหาเลื่อนขึ้นลงได้
           padding: EdgeInsets.all(30), //เว้นระยะห่างทุกด้าน
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start, //จัดทุกตำแหน่งให้อยู่ซ้าย
+            crossAxisAlignment:
+                CrossAxisAlignment.start, //จัดทุกตำแหน่งให้อยู่ซ้าย
             children: [
               const SizedBox(height: 20),
 
@@ -252,18 +255,22 @@ class SecondPage extends StatelessWidget {
               SizedBox(height: 10),
 
               Row(
-                crossAxisAlignment: CrossAxisAlignment.center, //จัดให้ตัว children มั้งหมดอยู่ตรงกลาง
+                crossAxisAlignment: CrossAxisAlignment
+                    .center, //จัดให้ตัว children มั้งหมดอยู่ตรงกลาง
                 children: [
                   Container(
                     padding: EdgeInsets.all(6), //เว้นระยะรอบรูป
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(80), //ทำ Container ให้มุมโค้ง (แต่จะไม่มีสีหรือกรอบ)
+                      borderRadius: BorderRadius.circular(
+                        80,
+                      ), //ทำ Container ให้มุมโค้ง (แต่จะไม่มีสีหรือกรอบ)
                     ),
-                    child: ClipOval( //ตัดรุปให้เป็นวงกลม
+                    child: ClipOval(
+                      //ตัดรุปให้เป็นวงกลม
                       child: Image.network(
                         "https://lh3.googleusercontent.com/a/ACg8ocLOOutMFalO8tBbucOyfgFDP1Rj-Ji819dFnDFgqt_0xAGTrX5W=s288-c-no",
-                        width: 90,
-                        height: 90,
+                        width: 80,
+                        height: 80,
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -272,11 +279,12 @@ class SecondPage extends StatelessWidget {
                   const SizedBox(width: 20),
 
                   //ยอดฟอลและถูกใจ
-                  Expanded( //ทำให้rowขายเต็มพื้นที่แนวนอนที่เหลืออยู่ภายในcolumn
+                  Expanded(
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween, //ทำให้ทั้ง3column ห่างเท่าๆกันในแนวนอน
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: const [
                             Text(
                               "5",
@@ -284,7 +292,7 @@ class SecondPage extends StatelessWidget {
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
-                            ),//กำหหนดขนาดและตัวหนา
+                            ),
                             Text(
                               "กำลังติดตาม",
                               style: TextStyle(
@@ -293,8 +301,20 @@ class SecondPage extends StatelessWidget {
                               ),
                             ),
                           ],
-                        ),//กำหหนดขนาดและตัวหนา
+                        ),
+
+                        // เส้นแบ่ง
+                        SizedBox(
+                          height: 40,
+                          child: VerticalDivider(
+                            color: Colors.grey,
+                            thickness: 1,
+                            width: 12, // 🔧 ลดจาก 20 → 12
+                          ),
+                        ),
+
                         Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: const [
                             Text(
                               "828.1 K",
@@ -302,7 +322,7 @@ class SecondPage extends StatelessWidget {
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
-                            ),//กำหหนดขนาดและตัวหนา
+                            ),
                             Text(
                               "ผู้ติดตาม",
                               style: TextStyle(
@@ -311,8 +331,20 @@ class SecondPage extends StatelessWidget {
                               ),
                             ),
                           ],
-                        ),//กำหหนดขนาดและตัวหนา
+                        ),
+
+                        // เส้นแบ่ง
+                        SizedBox(
+                          height: 40,
+                          child: VerticalDivider(
+                            color: Colors.grey,
+                            thickness: 1,
+                            width: 12, // 🔧 ลดเหมือนกัน
+                          ),
+                        ),
+
                         Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: const [
                             Text(
                               "329.9 K",
@@ -320,12 +352,12 @@ class SecondPage extends StatelessWidget {
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
-                            ),//กำหหนดขนาดและตัวหนา
+                            ),
                             Text(
                               "ถูกใจทั้งหมด",
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Colors.black54,//กำหหนดขนาดและตัวหนา
+                                color: Colors.black54,
                               ),
                             ),
                           ],
@@ -340,14 +372,22 @@ class SecondPage extends StatelessWidget {
 
               //ชื่อ
               Row(
-                mainAxisAlignment: MainAxisAlignment.start, //กำหนดระยะห่างจากขอบ
+                mainAxisAlignment:
+                    MainAxisAlignment.start, //กำหนดระยะห่างจากขอบ
                 children: const [
                   Text(
                     "Chatchanok kenchai",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold), //กำหนดขนาดและตัวหนา
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ), //กำหนดขนาดและตัวหนา
                   ),
                   SizedBox(width: 5), //เว้นระยะห่างระหว่างชื่อกับไอคอน
-                  Icon(Icons.check_circle, color: Colors.blue, size: 20), //ใส่ไอคอน ใส่สีและขนาด
+                  Icon(
+                    Icons.check_circle,
+                    color: Colors.blue,
+                    size: 20,
+                  ), //ใส่ไอคอน ใส่สีและขนาด
                 ],
               ),
 
@@ -356,24 +396,32 @@ class SecondPage extends StatelessWidget {
               //ส่วนชื่อที่มี@
               const Text(
                 "@Chatchanok15",
-                style: TextStyle(fontSize: 14, color: Colors.black54), //กำหนดขนาดและสี
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ), //กำหนดขนาดและสี
               ),
 
               const SizedBox(height: 20),
 
               //ปุ่มแชร์-ติดตาม
-              Row( //จัดปุ่มแชร์และติดตามให้อยู่ในแนวนอน
+              Row(
+                //จัดปุ่มแชร์และติดตามให้อยู่ในแนวนอน
                 mainAxisAlignment: MainAxisAlignment.start, //เว้นระยะห่างจากขอบ
                 children: [
                   // ปุ่มติดตาม
-                  Container( //สร้างกรอบให้ปุ่ม
+                  Container(
+                    //สร้างกรอบให้ปุ่ม
                     width: 200,
                     height: 45, //กำหนดขนาด
                     decoration: BoxDecoration(
                       color: Colors.green[600], //กำหนดสี
-                      borderRadius: BorderRadius.circular(8), //ทำให้ขอบปุ่มมีความมน
+                      borderRadius: BorderRadius.circular(
+                        8,
+                      ), //ทำให้ขอบปุ่มมีความมน
                     ),
-                    child: const Center( //กำหนดให้คำว่า ติดตาม อยู่ตรงกลาง
+                    child: const Center(
+                      //กำหนดให้คำว่า ติดตาม อยู่ตรงกลาง
                       child: Text(
                         "ติดตาม",
                         style: TextStyle(
@@ -384,7 +432,6 @@ class SecondPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 15), //กำหนดช่องว่างระหว่างปุ่ม
-
                   // ปุ่มแชร์
                   Container(
                     width: 45,
@@ -402,18 +449,24 @@ class SecondPage extends StatelessWidget {
 
               //  ส่วนรูปโพสต์
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18.0),//ใส่ระยะห่างซ้ายขวา
-                child: Row(  //ใส่รูปภาพทั้งสองรูปให้อยู่ในแนวนอน
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18.0,
+                ), //ใส่ระยะห่างซ้ายขวา
+                child: Row(
+                  //ใส่รูปภาพทั้งสองรูปให้อยู่ในแนวนอน
                   children: [
-                    Expanded(  //ทำให้รูปขายเต็มตามพื้นที่ที่มีอยู่และทำให้ทั้งสองรูปมีขนาดเท่ากันอัตโนมัติ
-                      child: ClipRRect( //ทำให้ขอบรูปโค้งมน
+                    Expanded(
+                      //ทำให้รูปขายเต็มตามพื้นที่ที่มีอยู่และทำให้ทั้งสองรูปมีขนาดเท่ากันอัตโนมัติ
+                      child: ClipRRect(
+                        //ทำให้ขอบรูปโค้งมน
                         borderRadius: BorderRadius.circular(8),
-                          child: Image.network( //เอารูปมาจากในอิตเตอร์เน็ต
-                            "https://i.pinimg.com/736x/a0/2c/a0/a02ca0e9ef56ef05a1098f7ff953a2f2.jpg",
-                            width: 150,
-                            height: 150,
-                            fit: BoxFit.cover,
-                          ),
+                        child: Image.network(
+                          //เอารูปมาจากในอิตเตอร์เน็ต
+                          "https://i.pinimg.com/736x/a0/2c/a0/a02ca0e9ef56ef05a1098f7ff953a2f2.jpg",
+                          width: 150,
+                          height: 150,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 10), //เพิ่มช่องว่างระหว่างรูป
